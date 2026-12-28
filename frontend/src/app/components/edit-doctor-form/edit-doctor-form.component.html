@@ -1,0 +1,107 @@
+@if(editForm){
+<div class="wrapper">
+    <form [formGroup]="editForm" (ngSubmit)="getDataForm()">
+        <div class="title mb-3 text-center">
+            EDITAR PERFIL
+        </div>
+        <div class="row">
+            <!-- Primera Columna -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="birthday" class="form-label">Fecha Nacimiento</label>
+                    <input type="date" class="form-control" id="birthday" formControlName="birthday">
+                    @if(checkControl('birthday','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="phone" placeholder="677677677" formControlName="phone">
+                    @if(checkControl('phone','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                    @if (checkControl('phone', 'pattern')) {
+                    <p class="error">Debe tener el formato correcto</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="example@gmail.com"
+                        formControlName="email">
+                    @if(checkControl('email','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                    @if (checkControl('email', 'pattern')) {
+                    <p class="error">Debe tener el formato correcto</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="photo" class="form-label">Imagen de perfil</label>
+                    <input type="text" class="form-control" id="photo" placeholder="URL" formControlName="photo">
+                    @if(checkControl('photo','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                    @if(checkControl('photo','pattern')){
+                    <p class="error">Debe tener el formato correcto</p>
+                    }
+                    @if(checkControl('photo','maxLength')){
+                    <p class="error">Debe tener como máximo 255 caracteres</p>
+                    }
+                </div>
+            </div>
+            <!-- Segunda Columna -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="biography" class="form-label">Biografía</label>
+                    <textarea class="form-control" id="biography" placeholder="Escriba sobre usted"
+                        formControlName="biography"></textarea>
+                    @if(checkControl('biography','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                    @if(checkControl('biography','minLength')){
+                    <p class="error">Debe tener mínimo 3 caracteres</p>
+                    }
+                    @if(checkControl('biography','maxLength')){
+                    <p class="error">Debe tener como máximo 255 caracteres</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="region" class="form-label">Comunidad Autónoma</label>
+                    <select type="text" class="form-control" id="region" formControlName="region">
+                        <option disabled selected value="">Seleccione una Comunidad Autónoma</option>
+                        @for (region of arrRegions; track $index) {
+                        <option [value]="region.nombre">{{region.nombre}}</option>
+                        }
+                    </select>
+                    @if(checkControl('region','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="province" class="form-label">Provincia</label>
+                    <select type="text" class="form-control" id="province" formControlName="province">
+                        <option disabled value="">Seleccione una Provincia</option>
+                        @for (province of arrProvincesByRegion; track $index) {
+                        <option [value]="province.nombre">{{province.nombre}}</option>
+                        }
+                    </select>
+                    <small><em>*Seleccione primero la CA</em></small>
+                    @if(checkControl('province','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-2">
+            <input type="submit" value="Actualizar" class="btn" [disabled]="!editForm.valid">
+            <button type="button" class="btn btnCancel" (click)="closeModal()">Cancelar</button>
+        </div>
+    </form>
+</div>
+}

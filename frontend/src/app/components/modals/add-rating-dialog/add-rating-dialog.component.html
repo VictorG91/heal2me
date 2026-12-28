@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>{{type}} Valoracion</h2>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="ratingForm" (ngSubmit)="getDataForm()">
+
+    <!-- Motivo de la consulta -->
+    <mat-form-field [style.width.px]=327>
+      <mat-label>Valoración</mat-label>
+      <input type="number" matInput formControlName = "rating" max="5" min="1">
+    </mat-form-field>
+
+    <!-- FeedBack de la reseña -->
+    <mat-form-field [style.width.px]=327>
+      <mat-label>Reseña</mat-label>
+      <textarea matInput formControlName="feedback"></textarea>
+    </mat-form-field>
+
+    <div mat-dialog-actions>
+      <button mat-button type="submit" [disabled]="ratingForm.invalid">{{type}} valoración</button>
+      <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+    </div>
+  </form>
+</div>

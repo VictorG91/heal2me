@@ -1,0 +1,180 @@
+.contact-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    font-size: 18px;
+    color: #555;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    flex: 1;
+}
+
+h1 {
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+
+.contact-form {
+    background-color: #43c7f320;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.contact-form h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-group textarea {
+    height: 150px;
+}
+
+.contact {
+    width: 20% !important;
+    padding: 12px 10px;
+    background-color: #57e398b6;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact:hover {
+    background-color: #57e399;
+    color: black;
+}
+
+.company-info h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.company-info p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.social-media a {
+    margin-right: 10px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.social-media a:hover {
+    text-decoration: underline;
+}
+
+.map-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.map-container iframe {
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+}
+
+.header {
+    background: linear-gradient(to bottom, #57e399, rgba(255, 255, 255, 0));
+    height: 9em;
+    position: relative;
+    z-index: 2;
+}
+
+input.ng-invalid.ng-touched {
+    border-bottom: 2px solid tomato;
+}
+
+input.ng-valid.ng-touched {
+    border-bottom: 2px solid lightgreen;
+}
+
+.error {
+    color: tomato;
+    font-size: 80%;
+    margin: 5px 0px 0px 15px;
+}
+
+.anchorCookies {
+    text-decoration: none;
+    color: #43c6f3;
+}
+
+.anchorCookies:hover {
+    text-decoration: underline;
+    color: #43c6f3;
+}
+
+.checkbox {
+    accent-color: #43c6f3;
+}
+
+.custom-shape-divider-top-1740228346 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: -1;
+}
+
+.custom-shape-divider-top-1740228346 svg {
+    position: relative;
+    display: block;
+    width: calc(113% + 1.3px);
+    height: 130px;
+}
+
+.custom-shape-divider-top-1740228346 .shape-fill {
+    fill: #57E399;
+}
+
+.app-navbar{
+    position: relative;
+    z-index: 3;
+}
+

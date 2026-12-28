@@ -1,0 +1,28 @@
+.patient-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.patient-info-container {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+
+.patient-info {
+    flex: 1; 
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+mat-icon {
+    vertical-align: middle;
+    margin-right: 5px;
+    color: #57e398b4;
+}
+
+h2{
+    background-color: #57e39860;
+}

@@ -1,0 +1,70 @@
+<h2 mat-dialog-title>{{type}} Cita</h2>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+    <!-- Selector de Especialidad -->
+    @if (!isEditing && data.doctor.specialities.length > 1) {
+    <mat-form-field [style.width.px]=327>
+      <mat-label>Especialidad</mat-label>
+      <mat-select formControlName="speciality">
+        @for (speciality of data.doctor.specialities; track speciality.id) {
+        <mat-option [value]="speciality">{{ speciality.name }}</mat-option>
+        }
+      </mat-select>
+      @if (appointmentForm.get('speciality')?.hasError('required')) {
+      <mat-error>La especialidad es obligatoria</mat-error>
+      }
+    </mat-form-field>
+    }
+
+    <!-- Selector de Fecha -->
+    <mat-form-field [style.width.px]=327>
+      <mat-label>Fecha</mat-label>
+      <input matInput [matDatepicker]="dp" formControlName="date" [min]="minDate"/>
+      <mat-hint>DD/MM/AAAA</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+      <mat-datepicker #dp></mat-datepicker>
+      @if (appointmentForm.get('date')?.hasError('required')) {
+      <mat-error>La fecha es obligatoria</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Selector de Hora -->
+    <mat-form-field [style.width.px]=327>
+      <mat-label>Hora</mat-label>
+      <mat-select formControlName="time" (selectionChange)="selectTime($event.value)">
+        @for (hour of availableHours; track hour.valor) {
+        <mat-option [value]="hour.valor">
+          {{ hour.etiqueta }}
+        </mat-option>
+        }
+      </mat-select>
+      @if (availableHours.length === 0) {
+      <mat-hint>No quedan horas libres ese día</mat-hint>
+      }
+      @if (appointmentForm.get('time')?.hasError('required')) {
+      <mat-error>La hora es obligatoria</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Motivo de la consulta -->
+    <mat-form-field [style.width.px]=327>
+      <mat-label>Motivo de la consulta</mat-label>
+      <textarea matInput formControlName="notes"></textarea>
+      @if (appointmentForm.get('notes')?.hasError('required')) {
+      <mat-error>El motivo de la consulta es obligatorio</mat-error>
+      }
+    </mat-form-field>
+
+    <div mat-dialog-actions>
+      <button mat-button type="submit" [disabled]="appointmentForm.invalid">{{type}} cita</button>
+      <button mat-button mat-dialog-close>Cancelar</button>
+    </div>
+  </form>
+</div>
+
+
+
+
+

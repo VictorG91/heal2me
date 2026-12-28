@@ -1,0 +1,38 @@
+.header{
+    height: 9em;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    flex: 1;
+}
+
+.custom-shape-divider-top-1740228346 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: -1;
+}
+
+.custom-shape-divider-top-1740228346 svg {
+    position: relative;
+    display: block;
+    width: calc(113% + 1.3px);
+    height: 130px;
+}
+
+.custom-shape-divider-top-1740228346 .shape-fill {
+    fill: #57E399;
+}
+
+.app-navbar{
+    position: relative;
+    z-index: 3;
+}

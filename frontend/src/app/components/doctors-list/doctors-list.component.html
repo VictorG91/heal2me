@@ -1,0 +1,83 @@
+@if (!isLoaded) {
+<p class="empty-state">Cargando…</p>
+} @else if (uniqueDoctors.length === 0) {
+<p class="empty-state">Aquí verás los doctores con los que pidas cita.</p>
+} @else {
+<div class="container-fluid col-12 header">
+  <table class="table align-middle mb-0 bg-white table-hover table-borderless d-none d-md-table">
+    <tbody>
+      @for (doc of uniqueDoctors; track $index) {
+        @if(doc.doctor.active){
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <app-avatar [photo]="doc.doctor.photo" [name]="doc.doctor.name + ' ' + doc.doctor.last_name"></app-avatar>
+              <div class="ms-3">
+                <p class="fw-bold mb-1">{{doc.doctor.name}} {{doc.doctor.last_name}}</p>
+              </div>
+            </div>
+          </td>
+          <td>
+            <p class="text-muted mb-0">{{doc.speciality.name}}</p>
+          </td>
+          <td>
+            <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="openRequestAppointmentDialog(doc.doctor, user, doc.speciality.name)">Pedir cita</button>
+              <button mat-menu-item (click)="openDoctorDetails(doc.doctor)">Ver detalles</button>
+              <button mat-menu-item (click)="openAddRating(doc.doctor, user)">Valorar</button>
+            </mat-menu>
+          </td>
+        </tr>
+        }
+        @if(!doc.doctor.active){
+        <tr>
+          <td>
+            <div class="d-flex align-items-center alert-primary">
+              <app-avatar [photo]="doc.doctor.photo" [name]="doc.doctor.name + ' ' + doc.doctor.last_name"></app-avatar>
+              <div class="ms-3">
+                <p class="fw-bold mb-1">{{doc.doctor.name}} {{doc.doctor.last_name}}</p>
+              </div>
+            </div>
+          </td>
+          <td>
+            <p class="text-muted mb-1">{{doc.speciality.name}}</p>
+          </td>
+          <td>
+            <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="openRequestAppointmentDialog(doc.doctor, user, doc.speciality.name)">Pedir cita</button>
+              <button mat-menu-item (click)="openDoctorDetails(doc.doctor)">Ver detalles</button>
+              <button mat-menu-item (click)="openAddRating(doc.doctor, user)">Valorar</button>
+            </mat-menu>
+          </td>
+        </tr>
+        } 
+      }
+    </tbody>
+  </table>
+
+
+  <div class="d-md-none">
+    @for (doc of uniqueDoctors; track $index) {
+      <div class="card p-2 mb-3">
+        <div class="d-flex align-items-center">
+          <app-avatar [photo]="doc.doctor.photo" [name]="doc.doctor.name + ' ' + doc.doctor.last_name"></app-avatar>
+          <div class="ms-3">
+            <p class="fw-bold mb-1">{{doc.doctor.name}} {{doc.doctor.last_name}}</p>
+            <p class="text-muted mb-1">{{doc.speciality.name}}</p>
+          </div>
+        </div>
+        <div class="mt-2 d-flex justify-content-end">
+          <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="openRequestAppointmentDialog(doc.doctor, user, doc.speciality.name)">Pedir cita</button>
+            <button mat-menu-item (click)="openDoctorDetails(doc.doctor)">Ver detalles</button>
+            <button mat-menu-item (click)="openAddRating(doc.doctor, user)">Valorar</button>
+          </mat-menu>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+}

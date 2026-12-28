@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Informe médico</h2>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content class="report-dialog">
+    <div class="report-info">
+        <mat-card class="report-card">
+            <mat-card-content>
+                <p><mat-icon>calendar_today</mat-icon> <strong>Fecha:</strong> {{data.appointments_date | date:'dd/MM/yyyy'}}</p>
+                <p><mat-icon>access_time</mat-icon> <strong>Hora:</strong> {{data.appointments_date | date:'HH:mm'}}</p>
+                <p><mat-icon>person</mat-icon> <strong>Doctor:</strong> {{data.doctor.name}} {{data.doctor.last_name}}</p>
+                <p><mat-icon>medical_services</mat-icon> <strong>Especialidad:</strong> {{data.speciality.name}}</p>
+                <p><mat-icon>note</mat-icon> <strong>Motivo de la consulta:</strong> {{data.notes}}</p>
+                <p><mat-icon>report_problem</mat-icon> <strong>Informe:</strong> {{data.report}}</p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button (click)="closeDialog()" color="primary">
+        <mat-icon>close</mat-icon> Cerrar
+    </button>
+</div>

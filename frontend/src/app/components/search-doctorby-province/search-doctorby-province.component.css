@@ -1,0 +1,24 @@
+form {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto 2rem;
+}
+
+.bi-search {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    color: var(--color-texto-suave);
+    transform: translateY(-50%);
+}
+
+input {
+    padding: .7rem 1rem .7rem 2.75rem;
+    border-color: #9fb5ac;
+    border-radius: 10px;
+}
+
+input:focus {
+    border-color: var(--color-verde-oscuro);
+    box-shadow: 0 0 0 .2rem #57e39966;
+}

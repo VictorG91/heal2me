@@ -1,0 +1,22 @@
+<div class="navbar-heal">
+    <a class="brand" [routerLink]="['/home']"><img class="logoHeader" src="/img/logoHeal2Me.png" alt="Heal2Me, ir al inicio"></a>
+
+    <button type="button" class="menu-toggle" aria-controls="menu-principal" [attr.aria-expanded]="!isMenuCollapsed"
+        [attr.aria-label]="isMenuCollapsed ? 'Abrir menú' : 'Cerrar menú'" (click)="isMenuCollapsed = !isMenuCollapsed">
+        <i class="bi" [class.bi-list]="isMenuCollapsed" [class.bi-x-lg]="!isMenuCollapsed" aria-hidden="true"></i>
+    </button>
+
+    <nav id="menu-principal" class="menu" aria-label="Menú principal" [class.open]="!isMenuCollapsed">
+        <a class="menu-link" routerLinkActive="active" [routerLink]="['/home']">Inicio</a>
+        <a class="menu-link" routerLinkActive="active" [routerLink]="['/about_us']">Nosotros</a>
+        <a class="menu-link" routerLinkActive="active" [routerLink]="['/faq']">FAQ</a>
+        <a class="menu-link" routerLinkActive="active" [routerLink]="['/contact']">Contacto</a>
+        @if (isAuthenticated) {
+            <a class="menu-link" routerLinkActive="active" [routerLink]="dashboardUrl">Mi panel</a>
+            <button type="button" class="menu-link" (click)="logout()">Cerrar sesión</button>
+        } @else {
+            <button type="button" class="menu-link" (click)="openSignupModal()">Registrarse</button>
+            <button type="button" class="menu-link" (click)="openLoginModal()">Iniciar sesión</button>
+        }
+    </nav>
+</div>

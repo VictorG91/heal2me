@@ -1,0 +1,106 @@
+-- Datos que la aplicación necesita para funcionar: especialidades, comunidades autónomas y provincias.
+-- Ejecútalo una sola vez, después del primer arranque del back, que es quien crea las tablas.
+
+BEGIN;
+
+INSERT INTO speciality (name, description, photo)
+VALUES 
+    ('Cardiología', 'Especialidad médica que se ocupa de las enfermedades del corazón y del sistema circulatorio.', 'https://img.freepik.com/foto-gratis/joven-medico-escucha-pecho-corazon-paciente-estetoscopio-reunion-clinica_657921-829.jpg'),
+    ('Dermatología', 'Especialidad médica que se ocupa de la salud de la piel, el cabello y las uñas.', 'https://img.freepik.com/foto-gratis/doctora-diagnosticando-melanoma-cuerpo-paciente_23-2149365764.jpg'),
+    ('Pediatría', 'Especialidad médica dedicada al cuidado de la salud infantil, desde el nacimiento hasta la adolescencia.', 'https://img.freepik.com/foto-gratis/mi-hija-no-tiene-miedo-hacer-visita-aqui_329181-7634.jpg'),
+    ('Ginecología', 'Especialidad médica que se ocupa de la salud del sistema reproductivo femenino.', 'https://img.freepik.com/foto-gratis/doctor-vista-lateral-modelo-anatomico_23-2149351653.jpg'),
+    ('Psiquiatría', 'Especialidad médica que se ocupa del diagnóstico, tratamiento y prevención de los trastornos mentales.','https://img.freepik.com/foto-gratis/chica-joven-vista-lateral-hablando-terapeuta_23-2150136592.jpg'),
+    ('Neurología', 'Especialidad médica que se ocupa del diagnóstico y tratamiento de enfermedades del sistema nervioso.', 'https://img.freepik.com/foto-gratis/usando-cortar-estilo-vida-uniforme-urbano_1134-733.jpg'),
+    ('Oftalmología', 'Especialidad médica centrada en la salud ocular y el tratamiento de enfermedades de los ojos.', 'https://img.freepik.com/foto-gratis/nina-revisando-su-vista-centro-oftalmologia_1303-27493.jpg'),
+    ('Ortopedia', 'Especialidad médica que trata afecciones del sistema musculoesquelético.', 'https://img.freepik.com/foto-gratis/caminando-nuevo_1098-16905.jpg'),
+    ('Endocrinología', 'Especialidad médica enfocada en enfermedades del sistema endocrino y el metabolismo.', 'https://img.freepik.com/foto-gratis/endocrinologo-examinando-garganta-mujer-joven-clinica-mujeres-prueba-glandula-tiroides-hormonas-endocrinologicas-tratamiento-inflamacion-dolor-garganta_657921-270.jpg'),
+    ('Gastroenterología', 'Especialidad médica que trata trastornos del sistema digestivo.', 'https://img.freepik.com/foto-gratis/paciente-que-cuenta-al-medico-sobre-su-dolor-problemas-salud-visita-al-hospital-mujer-joven-que-queja-dolor-espalda-o-rinon-mientras-esta-sentada-cama-examen-consultorio-medico_657921-819.jpg'),
+    ('Urología', 'Especialidad médica que trata los trastornos del sistema urinario y reproductor masculino.', 'https://img.freepik.com/foto-gratis/ancianos-jubilados-clinica-privada-moderna-respondiendo-al-cuestionario-medico-sentado-cama-hospital-paciente-enfermo-que-busca-asesoramiento-medico-prevencion-enfermedades-medico-generalista-pri-moderno_482257-4749.jpg'),
+    ('Oncología', 'Especialidad médica enfocada en el diagnóstico y tratamiento del cáncer.', 'https://img.freepik.com/foto-gratis/asistente-salud-cuidando-paciente_23-2148981271.jpg'),
+    ('Neumología', 'Especialidad médica que se ocupa de las enfermedades del sistema respiratorio.', 'https://img.freepik.com/foto-gratis/joven-paciente-clinica-sufria-neumonia-esta-tosiendo-medico-escucha-sibilancias-pulmones-estetoscopio_657921-827.jpg'),
+    ('Reumatología', 'Especialidad médica que trata las enfermedades autoinmunes y trastornos musculoesqueléticos.','https://img.freepik.com/foto-gratis/tratamiento-brazo_1098-16885.jpg'),
+    ('Nefrología', 'Especialidad médica centrada en las enfermedades renales y sus tratamientos.','https://img.freepik.com/foto-gratis/cita-medico-anciana-clinica-privada-moderna-mientras-ella-sienta-cama-hospital-medico-escucha-latidos-su-corazon-tratamiento-medicina-sanitaria-consulta-especializada_482257-4267.jpg'),
+    ('Otorrinolaringología', 'Especialidad médica que trata trastornos de los oídos, nariz y garganta.', 'https://img.freepik.com/foto-gratis/doctor-examinando-oreja-mujer-mayor_329181-2187.jpg'),
+    ('Traumatología', 'Especialidad médica que se ocupa de los traumatismos y lesiones del sistema musculoesquelético.','https://img.freepik.com/foto-gratis/doctor-iniciando-plan-recuperacion-su-paciente_23-2148813500.jpg'),
+    ('Mediación Familiar', 'Especialidad en la resolución de conflictos familiares mediante la mediación profesional.', 'https://img.freepik.com/foto-gratis/padres-e-hijos-haciendo-terapia_23-2149305208.jpg');
+
+INSERT INTO comunidades_autonomas (nombre) VALUES
+('Andalucía'),
+('Aragón'),
+('Principado de Asturias'),
+('Islas Baleares'),
+('Canarias'),
+('Cantabria'),
+('Castilla-La Mancha'),
+('Castilla y León'),
+('Cataluña'),
+('Comunidad Valenciana'),
+('Extremadura'),
+('Galicia'),
+('Comunidad de Madrid'),
+('Región de Murcia'),
+('Comunidad Foral de Navarra'),
+('País Vasco'),
+('La Rioja'),
+('Ceuta'),
+('Melilla');
+
+INSERT INTO provincias (nombre, comunidad_autonoma_id)
+SELECT datos.provincia, comunidad.id
+FROM (VALUES
+    ('Almería', 'Andalucía'),
+    ('Cádiz', 'Andalucía'),
+    ('Córdoba', 'Andalucía'),
+    ('Granada', 'Andalucía'),
+    ('Huelva', 'Andalucía'),
+    ('Jaén', 'Andalucía'),
+    ('Málaga', 'Andalucía'),
+    ('Sevilla', 'Andalucía'),
+    ('Huesca', 'Aragón'),
+    ('Teruel', 'Aragón'),
+    ('Zaragoza', 'Aragón'),
+    ('Asturias', 'Principado de Asturias'),
+    ('Islas Baleares', 'Islas Baleares'),
+    ('Las Palmas', 'Canarias'),
+    ('Santa Cruz de Tenerife', 'Canarias'),
+    ('Cantabria', 'Cantabria'),
+    ('Albacete', 'Castilla-La Mancha'),
+    ('Ciudad Real', 'Castilla-La Mancha'),
+    ('Cuenca', 'Castilla-La Mancha'),
+    ('Guadalajara', 'Castilla-La Mancha'),
+    ('Toledo', 'Castilla-La Mancha'),
+    ('Ávila', 'Castilla y León'),
+    ('Burgos', 'Castilla y León'),
+    ('León', 'Castilla y León'),
+    ('Palencia', 'Castilla y León'),
+    ('Salamanca', 'Castilla y León'),
+    ('Segovia', 'Castilla y León'),
+    ('Soria', 'Castilla y León'),
+    ('Valladolid', 'Castilla y León'),
+    ('Zamora', 'Castilla y León'),
+    ('Barcelona', 'Cataluña'),
+    ('Gerona', 'Cataluña'),
+    ('Lérida', 'Cataluña'),
+    ('Tarragona', 'Cataluña'),
+    ('Alicante', 'Comunidad Valenciana'),
+    ('Castellón', 'Comunidad Valenciana'),
+    ('Valencia', 'Comunidad Valenciana'),
+    ('Badajoz', 'Extremadura'),
+    ('Cáceres', 'Extremadura'),
+    ('La Coruña', 'Galicia'),
+    ('Lugo', 'Galicia'),
+    ('Orense', 'Galicia'),
+    ('Pontevedra', 'Galicia'),
+    ('Madrid', 'Comunidad de Madrid'),
+    ('Murcia', 'Región de Murcia'),
+    ('Navarra', 'Comunidad Foral de Navarra'),
+    ('Álava', 'País Vasco'),
+    ('Guipúzcoa', 'País Vasco'),
+    ('Vizcaya', 'País Vasco'),
+    ('La Rioja', 'La Rioja'),
+    ('Ceuta', 'Ceuta'),
+    ('Melilla', 'Melilla')
+) AS datos (provincia, comunidad)
+JOIN comunidades_autonomas comunidad ON comunidad.nombre = datos.comunidad;
+
+COMMIT;

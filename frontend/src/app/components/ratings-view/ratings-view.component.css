@@ -1,0 +1,85 @@
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2, h3, h4, p {
+    margin: 0;
+    padding: 0;
+}
+
+.total-reviews {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.total-reviews h1 {
+    font-size: 2.5em;
+    color: #000;
+}
+
+.total-reviews p {
+    font-size: 1.2em;
+    color: #666;
+}
+
+.review-growth {
+    font-size: 1em;
+    color: #666;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.user-info div {
+    text-align: center;
+}
+
+.average-rating {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.average-rating h3 {
+    font-size: 1.5em;
+    color: #000;
+}
+
+.rating-distribution {
+    display: flex;
+    justify-content: space-around;
+}
+
+.rating-distribution div {
+    text-align: center;
+}
+
+.public-comment {
+    margin-bottom: 20px;
+}
+
+.public-comment textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.user-review {
+    margin-bottom: 20px;
+}
+
+.user-review p {
+    font-size: 1em;
+    color: #666;
+}

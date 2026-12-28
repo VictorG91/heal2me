@@ -1,0 +1,41 @@
+.warn{
+    background-color: #A876D7;
+}
+
+.appointment-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.appointment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.appointment-card {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+mat-icon {
+    vertical-align: middle;
+    margin-right: 8px;
+    color: #A876D7;
+}
+
+button {
+    color: #6d3fa0;
+}
+
+button.warn {
+    background-color: #7d4bb3;
+    color: white;
+    margin-right: 10px;
+}
+
+h2{
+    background-color: #a876d767;
+}

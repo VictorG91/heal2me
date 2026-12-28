@@ -1,0 +1,62 @@
+.cookie-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #57e399;
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.cookie-button:hover {
+    background-color: #f1c40f;
+}
+
+.cookie-banner {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background-color: #333;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.cookie-banner p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.cookie-banner a {
+    color: #f4d03f;
+    text-decoration: none;
+}
+
+.cookie-banner a:hover {
+    text-decoration: underline;
+}
+
+.cookie-banner button {
+    background-color: var(--color-verde);
+    color: var(--color-texto);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cookie-banner button:hover {
+    background-color: #3fce83;
+}

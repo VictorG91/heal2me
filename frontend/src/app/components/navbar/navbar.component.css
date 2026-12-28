@@ -1,0 +1,97 @@
+/* Cada página puede cambiar el color del menú con --nav-color (la portada lo pone en blanco) */
+.navbar-heal {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.logoHeader {
+    width: 150px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .25rem 1.25rem;
+    margin: 1rem 1rem 0 0;
+}
+
+.menu-link {
+    padding: .25rem 0;
+    border: 0;
+    border-bottom: .2rem solid transparent;
+    background: none;
+    color: var(--nav-color, var(--color-texto));
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    border-bottom-color: currentColor;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--nav-color, var(--color-texto));
+    font-size: 1.9rem;
+    line-height: 1;
+}
+
+.menu-link:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+    .navbar-heal {
+        align-items: center;
+        padding: .5rem .5rem 0;
+    }
+
+    .logoHeader {
+        width: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+        padding: .5rem;
+    }
+
+    .menu {
+        position: absolute;
+        top: 100%;
+        right: .5rem;
+        left: .5rem;
+        display: none;
+        margin: 0;
+        padding: .5rem 0;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(22, 51, 43, .2);
+    }
+
+    .menu.open {
+        display: block;
+    }
+
+    .menu-link {
+        display: block;
+        width: 100%;
+        padding: .7rem 1.25rem;
+        border: 0;
+        color: var(--color-texto);
+        text-align: left;
+    }
+
+    .menu-link:hover,
+    .menu-link.active {
+        background-color: #57e39933;
+    }
+}

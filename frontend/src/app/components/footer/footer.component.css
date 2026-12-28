@@ -1,0 +1,31 @@
+img{
+    width: 10em;
+}
+
+.contact {
+    height: 40px; 
+    background-color: #43c7f375;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact:hover {
+    background-color: #43c7f3d0;
+    color: black;
+}
+
+.legal {
+    margin: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--color-borde);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .row{
+        text-align: center;
+    }
+}

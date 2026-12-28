@@ -1,0 +1,48 @@
+@if (!isLoaded) {
+<p class="empty-state">Cargando…</p>
+} @else if (arrAppointments.length === 0) {
+<p class="empty-state">Aquí verás los informes de tus consultas pasadas.</p>
+} @else {
+<div class="container-fluid">
+  <div class="responsive">
+      <table class="table align-middle mb-0 bg-white table-hover table-borderless">
+          <thead class="d-none d-md-table-header-group">
+              <tr>
+                  <th>Fecha</th>
+                  <th class="displayTablet">Especialidad</th>
+                  <th>Acción</th>
+              </tr>
+          </thead>
+          <tbody>
+              @for (appointment of arrAppointments; track $index) {
+                  <tr class="d-none d-md-table-row">
+                      <td>
+                          <p class="text-muted mb-0">{{appointment.appointments_date | date: 'dd/MM/yyyy'}}</p>
+                      </td>
+                      <td class="displayTablet">
+                          <p class="text-muted mb-0">{{appointment.speciality.name}}</p>
+                      </td>
+                      <td>
+                          <button mat-button color="primary" (click)="openAppointmentDetails(appointment)">
+                              Ver informe
+                          </button>
+                      </td>
+                  </tr>
+
+                  <tr class="d-md-none">
+                      <td colspan="3">
+                          <div class="card p-2">
+                              <p class="mb-1"><strong>Fecha:</strong> {{appointment.appointments_date | date: 'dd/MM/yyyy'}}</p>
+                              <p class="mb-1"><strong>Especialidad:</strong> {{appointment.speciality.name}}</p>
+                              <button mat-button color="primary" class="mt-2 w-100" (click)="openAppointmentDetails(appointment)">
+                                  Ver informe
+                              </button>
+                          </div>
+                      </td>
+                  </tr>
+              }
+          </tbody>
+      </table>
+  </div>
+</div>
+}

@@ -1,0 +1,141 @@
+<form [formGroup]="signUpForm" (ngSubmit)="submit()" novalidate>
+    <header>
+        <h2 id="signup-title">Crear cuenta</h2>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="closeModal()"></button>
+
+        <fieldset class="account-type">
+            <legend class="visually-hidden">Tipo de cuenta</legend>
+            <label [class.active]="!isDoctorSignUp">
+                <input type="radio" name="accountType" class="visually-hidden" [checked]="!isDoctorSignUp"
+                    (change)="setDoctorSignUp(false)">
+                Soy paciente
+            </label>
+            <label [class.active]="isDoctorSignUp">
+                <input type="radio" name="accountType" class="visually-hidden" [checked]="isDoctorSignUp"
+                    (change)="setDoctorSignUp(true)">
+                Soy doctor
+            </label>
+        </fieldset>
+    </header>
+
+    <div class="body">
+        @if (isDoctorSignUp) {
+        <p class="notice">Un administrador revisará tu solicitud antes de activar la cuenta.</p>
+        <h3>Datos personales</h3>
+        }
+
+        <div class="fields">
+            @for (field of personalFields; track field.name) {
+            <div>
+                <label class="form-label" [for]="field.name">{{ field.label }}</label>
+                <input class="form-control" [id]="field.name" [type]="field.type" [formControlName]="field.name"
+                    [placeholder]="field.placeholder" [autocomplete]="field.autocomplete"
+                    [attr.max]="field.type === 'date' ? today : null" [class.is-invalid]="errorOf(field.name)"
+                    [attr.aria-invalid]="!!errorOf(field.name)" [attr.aria-describedby]="field.name + '-error'">
+                <p class="error" [id]="field.name + '-error'">{{ errorOf(field.name) }}</p>
+            </div>
+            }
+
+            <div class="wide">
+                <label class="form-label" for="password">Contraseña</label>
+                <div class="password">
+                    <input class="form-control" id="password" [type]="isPasswordVisible ? 'text' : 'password'"
+                        formControlName="password" autocomplete="new-password" [class.is-invalid]="errorOf('password')"
+                        [attr.aria-invalid]="!!errorOf('password')" aria-describedby="password-help password-error">
+                    <button type="button" (click)="isPasswordVisible = !isPasswordVisible"
+                        [attr.aria-label]="isPasswordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+                        <i class="bi" [class.bi-eye]="!isPasswordVisible" [class.bi-eye-slash]="isPasswordVisible"
+                            aria-hidden="true"></i>
+                    </button>
+                </div>
+                @if (!errorOf('password')) {
+                <p class="help" id="password-help">Mínimo 8 caracteres</p>
+                }
+                <p class="error" id="password-error">{{ errorOf('password') }}</p>
+            </div>
+        </div>
+
+        @if (isDoctorSignUp) {
+        <h3>Datos profesionales</h3>
+        <div class="fields">
+            <div>
+                <label class="form-label" for="medical_reg">Número de colegiado</label>
+                <input class="form-control" id="medical_reg" type="text" inputmode="numeric" placeholder="156789"
+                    formControlName="medical_reg" [class.is-invalid]="errorOf('medical_reg')"
+                    [attr.aria-invalid]="!!errorOf('medical_reg')" aria-describedby="medical_reg-error">
+                <p class="error" id="medical_reg-error">{{ errorOf('medical_reg') }}</p>
+            </div>
+
+            <div>
+                <label class="form-label" for="photo">Enlace a tu foto</label>
+                <input class="form-control" id="photo" type="url" placeholder="https://" formControlName="photo"
+                    [class.is-invalid]="errorOf('photo')" [attr.aria-invalid]="!!errorOf('photo')"
+                    aria-describedby="photo-error">
+                <p class="error" id="photo-error">{{ errorOf('photo') }}</p>
+            </div>
+
+            <div>
+                <label class="form-label" for="region">Comunidad autónoma</label>
+                <select class="form-select" id="region" formControlName="region" [class.is-invalid]="errorOf('region')"
+                    [attr.aria-invalid]="!!errorOf('region')" aria-describedby="region-error">
+                    <option disabled value="">Elige una comunidad</option>
+                    @for (region of arrRegions; track region.id) {
+                    <option [value]="region.nombre">{{ region.nombre }}</option>
+                    }
+                </select>
+                <p class="error" id="region-error">{{ errorOf('region') }}</p>
+            </div>
+
+            <div>
+                <label class="form-label" for="province">Provincia</label>
+                <select class="form-select" id="province" formControlName="province"
+                    [class.is-invalid]="errorOf('province')" [attr.aria-invalid]="!!errorOf('province')"
+                    aria-describedby="province-error">
+                    <option disabled value="">
+                        {{ signUpForm.controls.region.value ? 'Elige una provincia' : 'Elige antes la comunidad' }}
+                    </option>
+                    @for (province of arrProvincesByRegion; track province.id) {
+                    <option [value]="province.nombre">{{ province.nombre }}</option>
+                    }
+                </select>
+                <p class="error" id="province-error">{{ errorOf('province') }}</p>
+            </div>
+
+            <fieldset class="wide specialities" [class.invalid]="errorOf('specialities')">
+                <legend class="form-label">Especialidades <span>(hasta {{ maxSpecialities }})</span></legend>
+                <div class="chips">
+                    @for (speciality of arrSpecialities; track speciality.id) {
+                    <label [class.active]="isSelected(speciality)">
+                        <input type="checkbox" class="visually-hidden" [checked]="isSelected(speciality)"
+                            [disabled]="!isSelected(speciality) && signUpForm.controls.specialities.value.length >= maxSpecialities"
+                            (change)="toggleSpeciality(speciality)">
+                        {{ speciality.name }}
+                    </label>
+                    }
+                </div>
+                <p class="error">{{ errorOf('specialities') }}</p>
+            </fieldset>
+
+            <div class="wide">
+                <label class="form-label" for="biography">Biografía</label>
+                <textarea class="form-control" id="biography" rows="3" formControlName="biography"
+                    placeholder="Cuenta tu experiencia a los pacientes" [class.is-invalid]="errorOf('biography')"
+                    [attr.aria-invalid]="!!errorOf('biography')"
+                    aria-describedby="biography-count biography-error"></textarea>
+                <p class="help" id="biography-count">{{ signUpForm.controls.biography.value.length }} / 250</p>
+                <p class="error" id="biography-error">{{ errorOf('biography') }}</p>
+            </div>
+        </div>
+        }
+    </div>
+
+    <footer>
+        @if (formError) {
+        <p class="form-error" role="alert">{{ formError }}</p>
+        }
+        <p class="switch-dialog">¿Ya tienes cuenta? <button type="button" (click)="openLoginModal()">Inicia sesión</button></p>
+        <button type="submit" class="btn btn-heal" [disabled]="isSaving">
+            {{ isSaving ? 'Enviando…' : isDoctorSignUp ? 'Enviar solicitud' : 'Crear cuenta' }}
+        </button>
+    </footer>
+</form>

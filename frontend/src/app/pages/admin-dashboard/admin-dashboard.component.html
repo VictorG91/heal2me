@@ -1,0 +1,62 @@
+<div class="header mb-5">
+    <app-navbar></app-navbar>
+</div>
+
+<main class="container">
+    <h1>Altas pendientes</h1>
+    <p class="text-muted">Comprueba el número de colegiado antes de aprobar a un doctor.</p>
+
+    @if (loadFailed) {
+        <p role="alert">No se han podido cargar los doctores.
+            <button type="button" class="btn btn-link p-0 align-baseline" (click)="loadDoctors()">Reintentar</button>
+        </p>
+    } @else {
+        @for (doctor of pendingDoctors; track doctor.id) {
+            <article class="request">
+                <div>
+                    <h2>{{ doctor.name }} {{ doctor.last_name }}</h2>
+                    <dl>
+                        <div><dt>N.º de colegiado</dt><dd>{{ doctor.medical_reg }}</dd></div>
+                        <div><dt>DNI</dt><dd>{{ doctor.dni }}</dd></div>
+                        <div><dt>Especialidades</dt><dd>{{ specialitiesOf(doctor) }}</dd></div>
+                        <div><dt>Localidad</dt><dd>{{ doctor.province }}, {{ doctor.region }}</dd></div>
+                        <div><dt>Email</dt><dd>{{ doctor.email }}</dd></div>
+                        <div><dt>Teléfono</dt><dd>{{ doctor.phone }}</dd></div>
+                        <div><dt>Solicitud</dt><dd>{{ doctor.discharge_date | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+                    </dl>
+                    <p class="biography">{{ doctor.biography }}</p>
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn btn-success" [disabled]="isSaving" (click)="approve(doctor)">Aprobar</button>
+                    <button type="button" class="btn btn-outline-danger" [disabled]="isSaving" (click)="reject(doctor)">Rechazar</button>
+                </div>
+            </article>
+        } @empty {
+            <p>{{ isLoading ? 'Cargando…' : 'No hay altas pendientes.' }}</p>
+        }
+
+        <section>
+            <h1>Doctores</h1>
+            <label for="search" class="form-label">Buscar por nombre, DNI o número de colegiado</label>
+            <input #search id="search" type="search" class="form-control search" (input)="searchText = search.value">
+            <ul class="doctors">
+                @for (doctor of filteredDoctors; track doctor.id) {
+                    <li>
+                        <span class="name">{{ doctor.name }} {{ doctor.last_name }}</span>
+                        <span>{{ doctor.dni }}</span>
+                        <span>Colegiado {{ doctor.medical_reg }}</span>
+                        @if (doctor.active) {
+                            <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="isSaving" (click)="block(doctor)">Bloquear</button>
+                        } @else {
+                            <button type="button" class="btn btn-sm btn-success" [disabled]="isSaving" (click)="unblock(doctor)">Desbloquear</button>
+                        }
+                    </li>
+                } @empty {
+                    <li>{{ isLoading ? 'Cargando…' : 'No hay ningún doctor que coincida.' }}</li>
+                }
+            </ul>
+        </section>
+    }
+</main>
+
+<app-footer compact></app-footer>

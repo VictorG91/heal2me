@@ -1,0 +1,65 @@
+@if (!isLoaded) {
+<p class="empty-state">Cargando…</p>
+} @else if (uniquePatients.length === 0) {
+<p class="empty-state">Aquí verás a los pacientes que pidan cita contigo.</p>
+} @else {
+<div class="container-fluid col-12 header">
+
+  <div class="table-responsive d-none d-lg-block"> 
+    <table class="table align-middle mb-0 bg-white table-hover table-borderless">
+      <tbody>
+        @for (patient of uniquePatients; track $index) {
+          <tr>
+            <td>
+              <div class="d-flex align-items-center">
+                <p class="text-muted">{{patient.user.dni}}</p>
+              </div>
+            </td>
+            <td class="displayMobile"> 
+              <p class="text-muted"><strong>{{patient.user.name}} {{patient.user.last_name}}</strong></p>
+            </td>
+            <td class="displayTablet">
+              <p class="text-muted">{{patient.user.birthday | date: 'dd/MM/yyyy'}}</p>
+            </td>
+            <td>
+              <p class="text-muted">{{patient.user.phone}}</p>
+            </td>
+            <td class="displayTablet">
+              <p class="text-muted">{{patient.user.email}}</p>
+            </td>
+            <td>
+              <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="openRequestAppointmentDialog(patient.doctor, patient.user, patient.speciality.name)">Concertar cita</button>
+                <button mat-menu-item (click)="openAppointmentsDialog(patient.user.id)">Ver citas</button>
+                <button mat-menu-item (click)="openPatientDetails(patient.user)">Ver datos del paciente</button>
+              </mat-menu>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-lg-none">  
+    @for (patient of uniquePatients; track $index) {
+      <div class="card p-3 mb-3">
+        <p class="mb-1"><strong>Paciente:</strong> {{patient.user.name}} {{patient.user.last_name}}</p>
+        <p class="mb-1"><strong>DNI:</strong> {{patient.user.dni}}</p>
+        <p class="mb-1"><strong>Fecha de nacimiento:</strong> {{patient.user.birthday | date: 'dd/MM/yyyy'}}</p>
+        <p class="mb-1"><strong>Teléfono:</strong> {{patient.user.phone}}</p>
+        <p class="mb-1"><strong>E-mail:</strong> {{patient.user.email}}</p>
+        <div class="mt-2 d-flex justify-content-end">
+          <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="openRequestAppointmentDialog(patient.doctor, patient.user, patient.speciality.name)">Concertar cita</button>
+            <button mat-menu-item (click)="openAppointmentsDialog(patient.user.id)">Ver citas</button>
+            <button mat-menu-item (click)="openPatientDetails(patient.user)">Ver datos del paciente</button>
+          </mat-menu>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>
+}

@@ -1,0 +1,67 @@
+h3 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.notice {
+    margin: 0 0 1.25rem;
+    padding: .75rem 1rem;
+    border-radius: 8px;
+    background: #43c6f326;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+}
+
+.fields + h3 {
+    margin-top: 2rem;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.form-label span {
+    font-weight: 400;
+    color: var(--color-texto-suave);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.chips label {
+    padding: .35rem .8rem;
+    border: 1px solid #9fb5ac;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.chips label:focus-within {
+    outline: 2px solid var(--color-verde-oscuro);
+    outline-offset: 1px;
+}
+
+.chips label.active {
+    border-color: var(--color-verde-oscuro);
+    background: #57e39959;
+    font-weight: 600;
+}
+
+.chips label:has(:disabled) {
+    border-color: var(--color-borde);
+    color: var(--color-texto-suave);
+    cursor: not-allowed;
+}
+
+@media (max-width: 599px) {
+    .fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

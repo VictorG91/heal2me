@@ -1,0 +1,117 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.header {
+    background: linear-gradient(to bottom, #57e399, rgba(255, 255, 255, 0));
+    height: 9em;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.request {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid #ddd;
+}
+
+.request > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+dt {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #666;
+}
+
+dd {
+    margin: 0;
+}
+
+dd,
+.biography {
+    overflow-wrap: anywhere;
+}
+
+.biography {
+    margin: 0;
+    max-width: 70ch;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+section {
+    margin: 3rem 0;
+}
+
+.search {
+    max-width: 400px;
+}
+
+.doctors {
+    list-style: none;
+    margin-top: 1rem;
+    padding: 0;
+}
+
+.doctors li {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 8rem;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid #ddd;
+}
+
+.name {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 780px) {
+    .doctors li {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .doctors .name {
+        grid-column: 1 / -1;
+    }
+
+    .request {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .actions {
+        flex-direction: row;
+    }
+}

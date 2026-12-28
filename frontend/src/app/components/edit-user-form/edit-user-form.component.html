@@ -1,0 +1,40 @@
+@if(editForm){
+<div class="wrapper">
+    <form [formGroup]="editForm" (ngSubmit)="getDataForm()">
+        <div class="title mb-3 text-center">
+            EDITAR PERFIL
+        </div>
+        <div class="row">
+            <div class="">
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="phone" placeholder="677677677" formControlName="phone">
+                    @if(checkControl('phone','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                    @if (checkControl('phone', 'pattern')) {
+                    <p class="error">Debe tener el formato correcto</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="example@gmail.com"
+                        formControlName="email">
+                    @if(checkControl('email','required')){
+                    <p class="error">Campo requerido</p>
+                    }
+                    @if (checkControl('email', 'pattern')) {
+                    <p class="error">Debe tener el formato correcto</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-2">
+            <input type="submit" value="Actualizar" class="btn" [disabled]="!editForm.valid">
+            <button type="button" class="btn btnCancel" (click)="closeModal()">Cancelar</button>
+        </div>
+    </form>
+</div>
+}

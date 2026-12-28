@@ -1,0 +1,5 @@
+<form #searchForm="ngForm" (ngSubmit)="getDataSearch(searchForm)">
+    <label for="input" class="visually-hidden">Buscar por provincia o comunidad autónoma</label>
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input id="input" name="input" type="search" class="form-control" (input)="getDataSearch(searchForm)" [(ngModel)]="searchInput" placeholder="Provincia o comunidad autónoma">
+</form>

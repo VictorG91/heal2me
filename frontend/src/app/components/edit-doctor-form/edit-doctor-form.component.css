@@ -1,0 +1,82 @@
+input.ng-invalid.ng-touched {
+    border-bottom: 2px solid tomato;
+}
+
+input.ng-valid.ng-touched {
+    border-bottom: 2px solid lightgreen;
+}
+
+.error {
+    color: tomato;
+    font-size: 80%;
+    margin: -15px 0px 0px 15px;
+}
+.wrapper {
+
+    margin: 30px auto;
+    width: 80%;
+}
+
+.wrapper h2 {
+    margin-bottom: 0px;
+    font-size: 24px;
+    color: #333;
+}
+
+.wrapper .form-control {
+    margin-bottom: 15px;
+}
+
+.wrapper .btn {
+    width: 40%;
+    margin-inline: 2%;
+    margin-top: 10px;
+}
+
+.title{
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    font-size: 1rem;
+    color: #555;
+    font-weight: bold;
+}
+
+.btn {
+    width: 30%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--color-verde);
+    color: var(--color-texto);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btnCancel{
+    background-color: #555;
+    color: white;
+}
+
+.btn:hover {
+    background-color: #3fce83;
+    color: var(--color-texto);
+}
+
+.btnCancel:hover{
+    background-color: #3a3a3a;
+    color: white;
+}
+
+textarea {
+    height: 124px;
+}

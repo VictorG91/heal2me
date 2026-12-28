@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Editar Informe Médico</h2>
+<mat-divider></mat-divider>
+<div mat-dialog-content class="edit-report-dialog">
+    <mat-card class="edit-report-card">
+        <mat-card-content>
+            <p><strong>Paciente:</strong> {{data.user.name}} {{data.user.last_name}}</p>
+            <p><strong>Informe Médico:</strong></p>
+            <textarea [(ngModel)]="updatedReport" class="responsive-textarea"></textarea>
+        </mat-card-content>
+    </mat-card>
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button color="primary" (click)="saveReport()">Guardar</button>
+    <button mat-button type="button" (click)="closeDialog()">Cancelar</button>
+</div>

@@ -1,0 +1,166 @@
+/* Estilos comunes del inicio de sesión y el registro */
+form {
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+    color: var(--color-texto);
+}
+
+header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Solo se desplazan los campos: el título y el botón quedan siempre a la vista */
+.body {
+    /* Sin esto, las casillas ocultas sobresalen y aparece una segunda barra */
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.25rem 1.75rem;
+}
+
+.account-type {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .25rem;
+    padding: .25rem;
+    border-radius: 10px;
+    background: #eaf2ee;
+}
+
+.account-type label {
+    padding: .5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+.account-type label.active {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(22, 51, 43, .2);
+}
+
+.account-type label:focus-within {
+    outline: 2px solid var(--color-verde-oscuro);
+    outline-offset: 1px;
+}
+
+.form-label {
+    margin-bottom: .3rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    padding-block: .55rem;
+    border-color: #9fb5ac;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-verde-oscuro);
+    box-shadow: 0 0 0 3px #57e39959;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #b3261e;
+}
+
+.help,
+.error {
+    margin: .25rem 0 0;
+    font-size: .875rem;
+}
+
+.help {
+    color: var(--color-texto-suave);
+}
+
+.error,
+.form-error {
+    color: #b3261e;
+}
+
+.error:empty {
+    display: none;
+}
+
+.password {
+    position: relative;
+}
+
+.password .form-control {
+    padding-right: 3rem;
+    background-image: none;
+}
+
+.password button {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--color-texto);
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--color-borde);
+}
+
+.form-error {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.switch-dialog {
+    margin: 0;
+}
+
+.switch-dialog button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-verde-oscuro);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+footer .btn {
+    min-width: 11rem;
+    margin-left: auto;
+    padding-block: .6rem;
+}
+
+@media (max-width: 599px) {
+    header,
+    .body,
+    footer {
+        padding-inline: 1.1rem;
+    }
+
+    footer .btn {
+        width: 100%;
+    }
+}

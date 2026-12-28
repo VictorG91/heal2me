@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>Detalles de la Cita</h2>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content class="appointment-dialog">
+    <div class="appointment-info">
+        <mat-card class="appointment-card">
+            <mat-card-content>
+                <p><mat-icon>calendar_today</mat-icon> <strong>Fecha:</strong> {{data.appointments_date | date:'dd/MM/yyyy'}}</p>
+                <p><mat-icon>access_time</mat-icon> <strong>Hora:</strong> {{data.appointments_date | date:'HH:mm'}}</p>
+                <p><mat-icon>person</mat-icon> <strong>Paciente:</strong> {{data.user.name}} {{data.user.last_name}}</p>
+                <p><mat-icon>medical_services</mat-icon> <strong>Motivo de la consulta:</strong> {{data.notes}}</p>
+                <p><mat-icon>note</mat-icon> <strong>Informe médico:</strong> {{data.report}}</p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button color="primary" (click)="openEditDialog()">Editar Informe</button>
+    <button mat-button (click)="closeDialog()">Cerrar</button>
+</div>

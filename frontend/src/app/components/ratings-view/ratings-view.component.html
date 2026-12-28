@@ -1,0 +1,62 @@
+<div class="container">
+    @if (role === 'doctor') {
+        <h1 class="text-center">Reseñas de {{doctor.name}}</h1>
+        <div class="total-reviews">
+            <div class="d-flex justify-content-around my-4">
+                <div class="count-rating">
+                    <p>Total de Reseñas</p>
+                    <h1>{{doctor.countRatings}}</h1>
+                </div>
+                <div class="average-rating">
+                    <p>Nota media</p>
+                    @if (doctor.averageRating) {
+                        <ngx-stars class="d-flex justify-content-center align-content-center" [readonly]="true" [color]="'#FFD700'" [maxStars]="5" [initialStars]="doctor.averageRating || 0"></ngx-stars>
+                        <h1>{{ doctor.averageRating | number: '1.1-1' }}</h1>
+                    }
+                </div>
+            </div>
+            @for (rating of ratings; track $index) {
+            <div class="card shadow my-3">
+                <div class="user-info d-flex justify-content-center">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <h4>{{rating.user.name}} {{rating.user.last_name}}</h4>
+                    </div>
+                </div>
+                <div class="rating-distribution">
+                    @if (rating.rating) {
+                        <ngx-stars [readonly]="true" [color]="'#FFD700'" [maxStars]="5"
+                            [initialStars]="rating.rating || 0"></ngx-stars>
+                    }
+                </div>
+                <div class="user-review">
+                    <p><strong>{{ rating.date | date: 'dd/MM/yyyy' }}</strong></p>
+                    <p>{{rating.feedback}}</p>
+                </div>
+            </div>
+            }
+        </div>
+    } @else {
+        <h1 class="text-center">Reseñas de {{user.name}}</h1>
+        <div class="total-reviews">
+            @for (rating of ratings; track $index) {
+            <div class="card shadow my-3">
+                <div class="user-info d-flex justify-content-center">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <h4>{{rating.doctor.name}} {{rating.doctor.last_name}}</h4>
+                    </div>
+                </div>
+                <div class="rating-distribution">
+                    @if (rating.rating) {
+                        <ngx-stars [readonly]="true" [color]="'#FFD700'" [maxStars]="5"
+                            [initialStars]="rating.rating || 0"></ngx-stars>
+                    }
+                </div>
+                <div class="user-review">
+                    <p><strong>{{ rating.date | date: 'dd/MM/yyyy' }}</strong></p>
+                    <p>{{rating.feedback}}</p>
+                </div>
+            </div>
+            }
+        </div>
+    }
+</div>

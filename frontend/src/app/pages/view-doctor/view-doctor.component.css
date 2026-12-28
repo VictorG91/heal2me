@@ -1,0 +1,106 @@
+.header {
+    background: linear-gradient(to bottom, #57e399, rgba(255, 255, 255, 0));
+    height: 9em;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: var(--color-verde-oscuro);
+    font-weight: 600;
+}
+
+.doctor {
+    --avatar-width: 100%;
+    --avatar-height: 400px;
+    --avatar-size: 200px;
+    --avatar-radius: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 2.5rem;
+    max-width: 960px;
+}
+
+h1 {
+    margin-bottom: .25rem;
+    color: var(--color-texto);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.specialities {
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--color-texto-suave);
+}
+
+dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+dt {
+    color: var(--color-texto-suave);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+dd a {
+    color: var(--color-verde-oscuro);
+}
+
+@media (max-width: 767px) {
+    .doctor {
+        --avatar-height: 300px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+.custom-shape-divider-top-1740228346 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: -1;
+}
+
+.custom-shape-divider-top-1740228346 svg {
+    position: relative;
+    display: block;
+    width: calc(113% + 1.3px);
+    height: 130px;
+}
+
+.custom-shape-divider-top-1740228346 .shape-fill {
+    fill: #57E399;
+}

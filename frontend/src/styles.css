@@ -1,0 +1,71 @@
+:root {
+    --color-verde: #57E399;
+    --color-azul: #43c6f3;
+    --color-morado: #A876D7;
+
+    /* Versión oscura del verde, para texto sobre fondo claro */
+    --color-verde-oscuro: #0b6b45;
+    /* Texto sobre los colores de marca y sobre blanco */
+    --color-texto: #16332b;
+    --color-texto-suave: #55665f;
+    --color-borde: #dfe8e4;
+}
+
+/* Botones principales */
+.btn-heal {
+    --bs-btn-color: var(--color-texto);
+    --bs-btn-bg: var(--color-verde);
+    --bs-btn-border-color: var(--color-verde);
+    --bs-btn-hover-color: var(--color-texto);
+    --bs-btn-hover-bg: #3fce83;
+    --bs-btn-hover-border-color: #3fce83;
+    --bs-btn-active-color: var(--color-texto);
+    --bs-btn-active-bg: #35bf77;
+    --bs-btn-active-border-color: #35bf77;
+    font-weight: 600;
+}
+
+.btn-heal-outline {
+    --bs-btn-color: var(--color-texto);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #9fb5ac;
+    --bs-btn-hover-color: var(--color-texto);
+    --bs-btn-hover-bg: #eef7f2;
+    --bs-btn-hover-border-color: var(--color-verde-oscuro);
+    --bs-btn-active-color: var(--color-texto);
+    --bs-btn-active-bg: #dff1e8;
+    --bs-btn-active-border-color: var(--color-verde-oscuro);
+}
+
+/* Paneles de paciente y doctor */
+.panel {
+    background: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.panel-title {
+    margin: 0;
+    padding: .85rem 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.panel-title-verde { background-color: #57e39940; }
+.panel-title-azul { background-color: #43c6f340; }
+.panel-title-morado { background-color: #a876d740; }
+
+.empty-state {
+    margin: 0;
+    padding: 1.25rem;
+    color: var(--color-texto-suave);
+}
+
+/* Bootstrap no trae esta variante responsive, y las cabeceras de las tablas la usan */
+@media (min-width: 768px) {
+    .d-none.d-md-table-header-group {
+        display: table-header-group !important;
+    }
+}

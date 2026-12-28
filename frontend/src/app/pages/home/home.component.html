@@ -1,0 +1,105 @@
+<div class="bgHeader">
+    <div class="header">
+        <app-navbar></app-navbar>
+        <section class="hero container">
+            <img class="wordmark" src="/img/nombreheal2me.png" alt="Heal2Me">
+            <h1>Encuentra a tu especialista y pide cita online</h1>
+            <p>Salud conectada, cuidado personalizado</p>
+            <button type="button" class="btn btn-heal btn-lg" (click)="scrollToSpecialities()">Buscar especialista</button>
+        </section>
+    </div>
+</div>
+
+<div class="container col-xxl-8 px-4 py-5">
+    <div class="row flex-lg-row-reverse justify-content-center align-items-center g-5 py-5">
+        <div class="col-lg-6 text-center" data-aos="fade-up">
+            <h2 class="display-5 fw-bold text-body-emphasis lh-1 mb-3 text-start">Heal2Me: Tu bienestar, a un clic de distancia</h2>
+            <p class="lead text-start">En Heal2Me, nuestra misión es conectar a las personas con profesionales
+                de la salud de manera rápida, segura y eficiente a través de una plataforma
+                digital innovadora. Nos dedicamos a facilitar el acceso a una atención médica
+                de calidad, combinando la confianza y el cuidado tradicional con un enfoque
+                moderno y tecnológico. Cada interacción en nuestra plataforma refleja nuestro
+                compromiso con la salud, el bienestar y la comodidad de nuestros usuarios.</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <a [routerLink]="['/about_us']" class="btn btn-lg px-4 me-md-2 a-color" (click)="scrollToTop()" >Descubre más</a>
+            </div>
+        </div>
+        <div class="col-10 col-sm-8 col-lg-6" data-aos="fade-up">
+            <img src="/img/imagenWeb.jpg" class="d-block mx-lg-auto img-fluid rounded" alt="Plataforma web de Heal2Me en un portátil"
+                width="700" height="700" loading="lazy">
+        </div>
+    </div>
+</div>
+
+
+<div class="container-fluid px-4 py-5" id="custom-cards">
+    <h2 class="pb-2 border-bottom text-center fw-bold text-body-emphasis display-5">Especialidades</h2>
+    <div class="row row-cols-sm-1 row-cols-md-2 row-cols-lg-3 align-items-stretch g-4 py-5 text-center" style="width: inherit;">
+        @for (speciality of arrSpecialities; track $index) {
+        <div class="col" data-aos="fade-up">
+            <div class="fondoCard card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg"
+                style="background-image: url({{speciality.photo}}); background-size: cover; background-position: center; background-repeat: no-repeat;">
+                <div class="blur-overlay"></div>
+                <div class="textoCard d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
+                    <a [routerLink]="['/specialities', speciality.name]"><h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">{{speciality.name}}</h3></a>
+                    <ul class="d-flex list-unstyled mt-auto">
+                        <li class="me-auto">
+                            <img src="/img/logoHeal2Me.png" alt="" width="32" height="32"
+                                class="rounded-circle border border-white">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>
+
+<div class="container col-xxl-8 px-4 py-5">
+    <div class="row flex-lg-row-reverse justify-content-center align-items-center g-5 py-5">
+        <div class="col-10 col-sm-8 col-lg-6" data-aos="fade-up">
+            <img src="/img/imagenApp.jpg" class="d-block mx-lg-auto img-fluid rounded" alt="Aplicación de Heal2Me en un móvil"
+                width="700" height="700" loading="lazy">
+        </div>
+        <div class="col-lg-6 text-center" data-aos="fade-up">
+            <h2 class="display-5 fw-bold text-body-emphasis lh-1 mb-3 text-start">Heal2Me: Tu salud también en tus manos</h2>
+            <p class="lead text-start">Heal2Me es tu compañero personal de bienestar. Heal2Me te permite conectar con
+                profesionales de la salud, como médicos y terapeutas, para recibir el apoyo que necesitas. Y no solo
+                eso, podrás unirte a una comunidad de usuarios de Heal2Me, compartir tus experiencias y encontrar
+                inspiración en su camino hacia el bienestar.</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <button disabled type="button" class="btn btn-lg px-4 me-md-2">Próximamente...</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-3" data-aos="fade-up">
+            <div class="counter-item p-4 rounded shadow">
+                <i class="bi bi-person-heart display-3 blue-color"></i>
+                <h2 class="display-4 fw-bold" [countUp]="countUser">0</h2>
+                <p class="lead">Usuarios</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3" data-aos="fade-up">
+            <div class="counter-item p-4 rounded shadow">
+                <i class="bi bi-person-standing-dress display-3 green-color"></i>
+                <h2 class="display-4 fw-bold" [countUp]="countDoctor">0</h2>
+                <p class="lead">Doctores</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3" data-aos="fade-up">
+            <div class="counter-item p-4 rounded shadow">
+                <i class="bi bi-calendar-check display-3 purple-color"></i>
+                <h2 class="display-4 fw-bold" [countUp]="countAppointments">0</h2>
+                <p class="lead">Citas</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-ratings-carrousel></app-ratings-carrousel>
+
+<app-footer></app-footer>

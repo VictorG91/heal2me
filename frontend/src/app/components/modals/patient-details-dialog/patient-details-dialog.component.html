@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Detalles del Paciente</h2>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content class="patient-dialog">
+    <div class="patient-info-container">
+        
+        <mat-card class="patient-info">
+            <mat-card-content>
+                <p><mat-icon>person</mat-icon> <strong>Nombre:</strong> {{ data.name }} {{ data.last_name }}</p>
+                <p><mat-icon>badge</mat-icon> <strong>DNI:</strong> {{ data.dni }}</p>
+                <p><mat-icon>location_on</mat-icon> <strong>Fecha de nacimiento:</strong> {{ data.birthday }}</p>
+                <p><mat-icon>phone</mat-icon> <strong>Teléfono:</strong> {{ data.phone }}</p>
+                <p><mat-icon>email</mat-icon> <strong>Correo:</strong> {{ data.email }}</p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button (click)="closeDialog()" color="primary">
+        <mat-icon>close</mat-icon> Cerrar
+    </button>
+</div>

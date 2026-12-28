@@ -1,0 +1,39 @@
+.container-fluid {
+    padding-bottom: 20px;     
+}
+
+.responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+} 
+
+
+@media (max-width: 430px) {
+    .table {
+        width: 100%;
+    }
+
+    .displayTablet {
+        display: none;
+    }
+
+    .d-md-table-header-group,
+    .d-md-table-row {
+        display: none;
+    }
+
+    .card {
+        width: 100%;
+        border-radius: 10px;
+        background-color: #f8f9fa;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .card button {
+        width: 100%;
+    }
+}
+

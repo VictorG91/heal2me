@@ -1,0 +1,38 @@
+<footer class="container-fluid mt-5">
+    @if (!compact) {
+        <div class="row">
+            <div class="col-md-2 col-sm-4 mb-3">
+                <img class="img-fluid" src="/img/logoHeal2Me.png" alt="Logo de heal2me">
+            </div>
+
+            <div class="col-md-2 col-sm-4 mb-3">
+                <h5>Usuarios</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2"><a [routerLink]="'/home'" (click)="scrollToSpecialities()" class="nav-link p-0 text-muted">Buscar Especialidades</a></li>
+                    <li class="nav-item mb-2"><a  [routerLink]="'/home'" (click)="scrollToTop()" class="nav-link p-0 text-muted">Registrar perfil</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-2 col-sm-4 mb-3">
+                <h5>Profesionales</h5>
+                <ul class="nav flex-column">
+
+                    <li class="nav-item mb-2"><a [routerLink]="'/faq'" (click)="scrollToTop()" class="nav-link p-0 text-muted">Preguntas Frecuentes</a></li>
+                    <li class="nav-item mb-2"><a [routerLink]="'/contact'" (click)="scrollToTop()" class="nav-link p-0 text-muted">Ayuda y Soporte</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-6 col-sm-10">
+                <h5>¿Alguna sugerencia?</h5>
+                <div class="d-flex align-items-center">
+                    <p class="mb-0 me-3">Accede a nuestra página web de contacto para más información o para enviarnos tus sugerencias.</p>
+                    <button class="btn contact" [routerLink]="'/contact'" (click)="scrollToTop()" type="button">Contactar</button>
+                </div>
+
+
+            </div>
+        </div>
+    }
+
+    <p class="legal">© 2025 Heal2Me. Todos los derechos reservados.</p>
+</footer>

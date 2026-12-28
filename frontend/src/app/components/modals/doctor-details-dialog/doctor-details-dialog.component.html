@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Detalles del Doctor</h2>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content class="doctor-dialog">
+    <div class="doctor-info-container">
+        <div class="doctor-photo">
+            <app-avatar [photo]="data.photo" [name]="data.name + ' ' + data.last_name"></app-avatar>
+        </div>
+        
+        <mat-card class="doctor-info">
+            <mat-card-content>
+                <p><mat-icon>person</mat-icon> <strong>Nombre:</strong> {{ data.name }} {{ data.last_name }}</p>
+                <p><mat-icon>phone</mat-icon> <strong>Teléfono:</strong> {{ data.phone }}</p>
+                <p><mat-icon>email</mat-icon> <strong>Correo:</strong> {{ data.email }}</p>
+                <p><mat-icon>location_on</mat-icon> <strong>Provincia:</strong> {{ data.province }}</p>
+                <p><mat-icon>public</mat-icon> <strong>Región:</strong> {{ data.region }}</p>
+                <p><mat-icon>description</mat-icon> <strong>Biografía:</strong> {{ data.biography }}</p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button (click)="closeDialog()" color="primary">
+        <mat-icon>close</mat-icon> Cerrar
+    </button>
+</div>

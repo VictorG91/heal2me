@@ -1,0 +1,21 @@
+.error-container {
+    text-align: center;
+  }
+  
+  .error-icon {
+    font-size: 5rem;
+    color: #dc3545;
+  }
+
+  .style {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-primary{
+    background-color: #57e398;
+  }
+  

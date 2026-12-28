@@ -1,0 +1,59 @@
+@if (!isLoaded) {
+<p class="empty-state">Cargando…</p>
+} @else if (arrAppointments.length === 0) {
+<p class="empty-state">No tienes citas para hoy.</p>
+} @else {
+<div class="container-fluid col-12">
+    <div class="responsive">
+        <table class="table align-middle mb-0 bg-white table-hover table-borderless">
+            <thead class="d-none d-md-table-header-group">
+                <tr>
+                    <th>Hora</th>
+                    <th>Paciente</th>
+                    <th class="displayTablet">Motivo de la consulta</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (appointment of arrAppointments; track $index) {
+                    <tr class="d-none d-md-table-row">
+                        <td>
+                            <p class="text-muted mb-0">{{appointment.appointments_date | date: 'HH:mm'}}</p>
+                        </td>
+                        <td>
+                            <p class="fw-bold mb-0">{{appointment.user.name}} {{appointment.user.last_name}}</p>
+                        </td>
+                        <td>
+                            <p class="text-muted mb-0">{{appointment.notes}}</p>
+                        </td>
+                        <td>
+                            <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+                            <mat-menu #menu="matMenu">
+                                <button mat-menu-item (click)="openPatientDetails(appointment.user)">Ver datos del paciente</button>
+                                <button mat-menu-item (click)="openAppointmentDetails(appointment)">Gestionar cita</button>
+                                <button mat-menu-item (click)="openEditDialog(appointment)">Editar informe</button>
+                            </mat-menu>
+                        </td>
+                    </tr>
+
+                    <tr class="d-md-none">
+                        <td colspan="5">
+                            <div class="card p-2">
+                                <p class="mb-1"><strong>Hora:</strong> {{appointment.appointments_date | date: 'HH:mm'}}</p>
+                                <p class="mb-1"><strong>Paciente:</strong> {{appointment.user.name}} {{appointment.user.last_name}}</p>
+                                <p class="mb-1"><strong>Motivo de la consulta:</strong> {{appointment.notes}}</p>
+                                <button mat-button [matMenuTriggerFor]="menu" #menuTrigger>Opciones</button>
+                                <mat-menu #menu="matMenu">
+                                    <button mat-menu-item (click)="openPatientDetails(appointment.user)">Ver datos del paciente</button>
+                                    <button mat-menu-item (click)="openAppointmentDetails(appointment)">Gestionar citas</button>
+                                    <button mat-menu-item (click)="openEditDialog(appointment)">Editar informe</button>
+                                </mat-menu>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>            
+        </table>
+    </div>
+  </div>
+}

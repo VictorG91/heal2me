@@ -1,0 +1,102 @@
+.header {
+    background: linear-gradient(to bottom, #57e399, rgba(255, 255, 255, 0));
+    height: 9em;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    flex: 1;
+}
+
+h1 {
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.custom-shape-divider-top-1740228346 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: -1;
+}
+
+.custom-shape-divider-top-1740228346 svg {
+    position: relative;
+    display: block;
+    width: calc(113% + 1.3px);
+    height: 130px;
+}
+
+.custom-shape-divider-top-1740228346 .shape-fill {
+    fill: #57E399;
+}
+
+.app-navbar{
+    position: relative;
+    z-index: 3;
+}
+
+/* Acordeón */
+.accordion-button {
+    background-color: #43c7f336;
+    color: black;
+    border: 1px solid #d6e7f1;
+    font-weight: 500;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.accordion-button:hover,
+.accordion-button:focus {
+    background-color: #a876d775;
+    border-color: #b5d6e7;
+    color: #000000;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #57e39860;
+    border-color: #a7cfe5;
+    color: #000000;
+}
+
+.accordion-button:active {
+    background-color: #a876d775;
+    border-color: #a7cfe5;
+    color: black;
+}
+
+.accordion-body {
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.accordion-item {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-item:last-of-type {
+    margin-bottom: 0;
+}

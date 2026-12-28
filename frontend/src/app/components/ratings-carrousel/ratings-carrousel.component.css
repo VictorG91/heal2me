@@ -1,0 +1,76 @@
+.carousel-reviews {
+    margin: 20px 0;
+}
+
+.carousel-inner .carousel-item {
+    padding: 20px;
+}
+
+.block-text {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-control {
+    background: none !important;
+    color: #333;
+    width: 5%;
+    cursor: pointer;
+}
+
+.carousel-control:hover {
+    color: #000;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  height: 50px;
+  width: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-control-prev {
+  left: -25px;
+}
+
+.carousel-control-next {
+  right: -25px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 800px) {
+    .carousel-control-prev,
+    .carousel-control-next{
+        display: none;
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.3s ease-in, transform 0.3s ease-in;
+}
+
+.fade-out {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}

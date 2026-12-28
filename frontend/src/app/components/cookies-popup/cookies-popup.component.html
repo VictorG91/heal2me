@@ -1,0 +1,15 @@
+@if (!isCookieAccepted) {
+<div class="cookie-button" (click)="toggleBanner()">
+    🍪
+</div>
+
+@if (showBanner) {
+<div class="cookie-banner">
+    <p>
+        Utilizamos cookies para mejorar tu experiencia en nuestro sitio web.
+        <a [href]="['/cookies']" target="_blank">Más información</a>.
+    </p>
+    <button (click)="acceptCookies()">Aceptar</button>
+</div>
+}
+}
